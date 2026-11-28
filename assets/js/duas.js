@@ -168,7 +168,7 @@
   }
   $('d-hq').onkeydown = function (e) { if (e.key === 'Enter' && this.value.trim()) { $('d-q').value = this.value.trim(); location.hash = 'search'; } };
   var DLS = ['ar', 'ur', 'fa', 'tr', 'id', 'ms', 'bn', 'fr', 'es', 'de', 'hi', 'ps', 'ru', 'so', 'sw', 'ta']; // LANG7: the 7 extra site languages have the Quranic du'a verses from Quran.com; titles and notes stay English
-  Promise.all([SO.j('../assets/data/duas.json'), DLS.indexOf(DL) > -1 ? SO.j('../assets/data/duas-' + DL + '.json?v=20261111').catch(function () { return null; }) : null, SO.j('../assets/data/duas-topics.json?v=20261127a').catch(function () { return null; })]).then(function (r) {
+  Promise.all([SO.j('../assets/data/duas.json'), DLS.indexOf(DL) > -1 ? SO.j('../assets/data/duas-' + DL + '.json?v=20261128b').catch(function () { return null; }) : null, SO.j('../assets/data/duas-topics.json?v=20261127a').catch(function () { return null; })]).then(function (r) {
     var d = r[0]; LT = r[1] && r[1].e ? r[1] : null; TP = r[2];
     D = d; $('d-note').textContent = LT ? LT.str.notesTranslatedNote : d.note; if (LT) $('d-note').setAttribute('translate', 'no'); landing();
     $('d-font').value = O.font; $('d-size').value = String(O.size); $('d-tr').checked = O.tr; $('d-mean').checked = O.mean; $('d-num').checked = O.num; ['virtue', 'when', 'prac', 'src', 'cnt'].forEach(function (k) { $('d-' + k).checked = O[k]; });

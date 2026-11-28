@@ -949,29 +949,31 @@
   // INFO2: every surah shown on the page has its own i button (continuous Mushaf and Mushaf pages), not only the first one
   function ibtn(s) { return '<div class="info-row"><button type="button" class="info-btn" data-sinfo="' + s + '" aria-label="Surah information">i</button></div>'; }
   // Quick Summary in the page language (the app's files surah_summary_{lang}.json, S1_SURAH_SUMMARY_9_LANGUAGES_V1); English fallback.
-  var QSL = SO_QSL(), QS_TOPIC = { en: 'Topic:', ar: 'الموضوع:', ur: 'موضوع:', fa: 'موضوع:', tr: 'Konu:', id: 'Topik:', ms: 'Topik:', bn: 'বিষয়:', fr: 'Thème :', es: 'Tema:' },
+  var QSL = SO_QSL(), QS_TOPIC = { en: 'Topic:', ar: 'الموضوع:', ur: 'موضوع:', fa: 'موضوع:', tr: 'Konu:', id: 'Topik:', ms: 'Topik:', bn: 'বিষয়:', fr: 'Thème :', es: 'Tema:', de: 'Thema:', hi: 'विषय:', ps: 'موضوع:', ru: 'Тема:', so: 'Mawduuca:', sw: 'Mada:', ta: 'தலைப்பு:' },
     QS_SRC = { en: 'Quick Summary from SiraatOne.', ar: 'الملخص السريع من SiraatOne. نصوص الآيات من Quran.com.', ur: 'فوری خلاصہ: SiraatOne۔ آیات کا ترجمہ: QuranEnc.com۔', fa: 'خلاصهٔ سریع از SiraatOne. ترجمهٔ آیات: QuranEnc.com.',
       tr: 'Kısa Özet: SiraatOne. Âyet mealleri: QuranEnc.com.', id: 'Ringkasan Singkat dari SiraatOne. Kutipan ayat: QuranEnc.com.', ms: 'Ringkasan Ringkas daripada SiraatOne. Petikan ayat: QuranEnc.com.',
-      bn: 'সংক্ষিপ্ত সারাংশ: SiraatOne। আয়াতের অনুবাদ: QuranEnc.com।', fr: 'Résumé rapide : SiraatOne. Citations coraniques : QuranEnc.com.', es: 'Resumen rápido de SiraatOne. Citas coránicas: QuranEnc.com.' };
-  function SO_QSL() { var l = (window.SOI18N && SOI18N.lang) || 'en'; return ['ar', 'ur', 'fa', 'tr', 'id', 'ms', 'bn', 'fr', 'es'].indexOf(l) > -1 ? l : 'en'; }
+      bn: 'সংক্ষিপ্ত সারাংশ: SiraatOne। আয়াতের অনুবাদ: QuranEnc.com।', fr: 'Résumé rapide : SiraatOne. Citations coraniques : QuranEnc.com.', es: 'Resumen rápido de SiraatOne. Citas coránicas: QuranEnc.com.',
+      de: 'Kurzzusammenfassung: SiraatOne-Übersetzung. Quranzitate: Quran.com.', hi: 'संक्षिप्त सारांश: SiraatOne अनुवाद। आयतों के उद्धरण: Quran.com।', ps: 'چټک لنډیز: د SiraatOne ژباړه. د آیتونو ژباړه: Quran.com.', ru: 'Краткое содержание: перевод SiraatOne. Цитаты из Корана: Quran.com.',
+      so: 'Soo koobid degdeg ah: tarjumaadda SiraatOne. Aayadaha la soo xigtay: Quran.com.', sw: 'Muhtasari wa haraka: tafsiri ya SiraatOne. Manukuu ya aya: Quran.com.', ta: 'சுருக்கம்: SiraatOne மொழிபெயர்ப்பு. வசன மேற்கோள்கள்: Quran.com.' };
+  function SO_QSL() { var l = (window.SOI18N && SOI18N.lang) || 'en'; return ['ar', 'ur', 'fa', 'tr', 'id', 'ms', 'bn', 'fr', 'es', 'de', 'hi', 'ps', 'ru', 'so', 'sw', 'ta'].indexOf(l) > -1 ? l : 'en'; }
   function qsum() { var en = function () { return SO.j('../assets/data/surah-summary.json').catch(function () { return null; }); };
     return QSL === 'en' ? en() : SO.j('../assets/data/surah-summary-' + QSL + '.json?v=20261111').catch(function () { QSL = 'en'; return en(); }); }
   // S1_SURAH_INFO_READER_V1: the whole window in one of the 10 languages (A− · language · A+), only sourced text; size remembered
   var SIL = null, SIX = null;
   function openInfo(n, lang) {
-    var site = (window.SOI18N && SOI18N.lang) || 'en', L0 = ['en', 'ar', 'ur', 'fa', 'tr', 'id', 'ms', 'bn', 'fr', 'es'];
+    var site = (window.SOI18N && SOI18N.lang) || 'en', L0 = ['en', 'ar', 'ur', 'fa', 'tr', 'id', 'ms', 'bn', 'fr', 'es', 'de', 'hi', 'ps', 'ru', 'so', 'sw', 'ta'];
     var L = lang || SIL || (L0.indexOf(site) > -1 ? site : 'en'); SIL = L;
     var sumF = function (l) { return SO.j('../assets/data/surah-summary' + (l === 'en' ? '' : '-' + l) + '.json' + (l === 'en' ? '' : '?v=20261111')).catch(function () { return null; }); };
-    Promise.all([SO.j('../assets/data/surah-info.json'), sumF(L), L === 'en' ? null : sumF('en'), SIX || SO.j('../assets/data/surah-info-i18n.json?v=20261128a')]).then(function (r) {
+    Promise.all([SO.j('../assets/data/surah-info.json'), sumF(L), L === 'en' ? null : sumF('en'), SIX || SO.j('../assets/data/surah-info-i18n.json?v=20261128b')]).then(function (r) {
       var d = r[0], X = SIX = r[3], m = d.surahs[n - 1]; if (!m || m.number !== n) throw 0;
-      var U = Object.assign({}, X.ui.en, X.ui[L] || {}), T = X.text[L], rtl = /^(ar|ur|fa)$/.test(L);
+      var U = Object.assign({}, X.ui.en, X.ui[L] || {}), T = X.text[L], rtl = /^(ar|ur|fa|ps)$/.test(L);
       var q = r[1] && r[1].s && r[1].s[n - 1], qL = L, fellBack = false;
       if (!q && L !== 'en' && r[2] && r[2].s && r[2].s[n - 1]) { q = r[2].s[n - 1]; qL = 'en'; fellBack = true; }
       var rt = (m.revelation_type || '').trim().toLowerCase(), place = ['makkah', 'mecca', 'makki', 'meccan'].indexOf(rt) > -1 ? 'Makkah' : ['madinah', 'medina', 'madani', 'medinan'].indexOf(rt) > -1 ? 'Madinah' : (rt ? rt[0].toUpperCase() + rt.slice(1) : 'Not specified');
       var pk = place === 'Makkah' ? 'makkah' : place === 'Madinah' ? 'madinah' : null;
       var mean = (m.meaning_en || '').trim() || m.name_en, cu = CUR[n];
       // name and meaning in the chosen language (Arabic-script languages: the official Arabic name; Persian: QuranEnc names)
-      var dname = L === 'fa' ? X.faNames[n - 1] : /^(ar|ur)$/.test(L) ? m.name_ar : m.name_en;
+      var dname = L === 'fa' ? X.faNames[n - 1] : /^(ar|ur|ps)$/.test(L) ? m.name_ar : m.name_en;
       var dmean = L === 'ar' ? '' : L === 'fa' ? X.faMeanings[n - 1] : X.meanings[L] ? X.meanings[L][n - 1] : (cu ? cu.meaning : mean);
       var pages = m.page_start === m.page_end ? String(m.page_start) : m.page_start + '–' + m.page_end, juz = m.juz_start === m.juz_end ? String(m.juz_start) : m.juz_start + '–' + m.juz_end;
       var fill = function (k, o) { var v = T[k]; for (var x in o) v = v.split('{' + x + '}').join(o[x]); return v.replace('..', '.'); };
@@ -990,9 +992,9 @@
       var bar = '<div class="si-bar" translate="no"><button type="button" class="icon-btn sm" data-si-size="-1" title="' + esc(U.smaller) + '" aria-label="' + esc(U.smaller) + '"' + (sz <= 0 ? ' disabled' : '') + '>A−</button>' +
         '<label class="si-lang" title="' + esc(U.language) + '"><span aria-hidden="true">🌐</span><select data-si-lang aria-label="' + esc(U.language) + '">' + L0.map(function (k) { return '<option value="' + k + '"' + (k === L ? ' selected' : '') + '>' + esc(X.names[k]) + '</option>'; }).join('') + '</select></label>' +
         '<button type="button" class="icon-btn sm" data-si-size="1" title="' + esc(U.larger) + '" aria-label="' + esc(U.larger) + '"' + (sz >= 2 ? ' disabled' : '') + '>A+</button></div>';
-      var qs = q ? '<h3>' + esc(U.quick) + '</h3><div class="si-qs" lang="' + qL + '" dir="' + (/^(ar|ur|fa)$/.test(qL) ? 'rtl' : 'ltr') + '">' + (fellBack ? '<p class="hint">' + esc(U.shownInEnglish) + '</p>' : '') + '<p><b>' + QS_TOPIC[qL] + '</b> ' + esc(q[0]) + '</p><p>' + esc(q[1]) + '</p><p class="hint">' + QS_SRC[qL] + '</p></div>'
+      var qs = q ? '<h3>' + esc(U.quick) + '</h3><div class="si-qs" lang="' + qL + '" dir="' + (/^(ar|ur|fa|ps)$/.test(qL) ? 'rtl' : 'ltr') + '">' + (fellBack ? '<p class="hint">' + esc(U.shownInEnglish) + '</p>' : '') + '<p><b>' + QS_TOPIC[qL] + '</b> ' + esc(q[0]) + '</p><p>' + esc(q[1]) + '</p><p class="hint">' + QS_SRC[qL] + '</p></div>'
         : '<h3>' + esc(U.overview) + '</h3><p>' + esc(sum) + '</p><p class="hint">' + esc(src) + '</p>';
-      var h = bar + '<div class="si-doc" translate="no" lang="' + L + '" dir="' + (rtl ? 'rtl' : 'ltr') + '" style="--si-k:' + [1, 1.15, 1.3][sz] + '"><p class="si-ar" lang="ar" dir="rtl">' + SO.sname(n, esc(m.name_ar)) + '</p><h2 class="si-en"' + (/^(ar|ur|fa)$/.test(L) ? ' lang="ar"' : '') + '>' + esc(dname) + '</h2>' + (dmean ? '<p class="si-mean">' + esc(dmean) + '</p>' : '') +
+      var h = bar + '<div class="si-doc" translate="no" lang="' + L + '" dir="' + (rtl ? 'rtl' : 'ltr') + '" style="--si-k:' + [1, 1.15, 1.3][sz] + '"><p class="si-ar" lang="ar" dir="rtl">' + SO.sname(n, esc(m.name_ar)) + '</p><h2 class="si-en"' + (/^(ar|ur|fa|ps)$/.test(L) ? ' lang="ar"' : '') + '>' + esc(dname) + '</h2>' + (dmean ? '<p class="si-mean">' + esc(dmean) + '</p>' : '') +
         '<div class="si-stats">' + rows.map(function (r) { return '<div><small>' + esc(r[0]) + '</small><b>' + esc(String(r[1])) + '</b></div>'; }).join('') + '</div>' +
         '<h3>' + esc(U.about) + '</h3><p>' + esc(note) + '</p>' + qs + '</div>';
       h += '<h3>Tajweed colours</h3>' + (S.tajweed && S.legend && document.body.dataset.tj === '1' ? '<div class="tj-legend">' + LEG.map(function (l) { return '<span class="tj-' + l[0] + '">' + l[1] + '</span>'; }).join('') + '</div>' : '<p class="hint">Tajweed colouring is off. Turn it on in Settings → Text.</p>');

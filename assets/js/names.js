@@ -68,8 +68,8 @@
   $('names').addEventListener('click', function (e) { var c = e.target.closest('.name-card'); if (!c) return; selId = +c.dataset.id; detail();
     var i = e.target.closest('.nm-i'); if (i) { popUp(selId); return; } speak(c.querySelector('.na').textContent); });
   $('names').addEventListener('keydown', function (e) { var c = e.target.closest('.name-card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
-  var MLS = ['ar', 'ur', 'fa', 'tr', 'id', 'ms', 'bn', 'fr', 'es'];
-  Promise.all([SO.j('../assets/data/names99.json?v=20261111'), MLS.indexOf(LANG) > -1 ? SO.j('../assets/data/names99-' + LANG + '.json?v=20261111').catch(function () { return null; }) : null]).then(function (r) {
+  var MLS = ['ar', 'ur', 'fa', 'tr', 'id', 'ms', 'bn', 'fr', 'es', 'de', 'hi', 'ps', 'ru', 'so', 'sw', 'ta'];
+  Promise.all([SO.j('../assets/data/names99.json?v=20261111'), MLS.indexOf(LANG) > -1 ? SO.j('../assets/data/names99-' + LANG + '.json?v=20261128b').catch(function () { return null; }) : null]).then(function (r) {
     var d = r[0]; if (r[1] && r[1].m && r[1].m.length === 99) LM = r[1];
     if (!d.names || d.names.length !== 99) throw 0;
     all = d.names; selId = all[0].id; window.NM_AR = d.arabic_title || '';
