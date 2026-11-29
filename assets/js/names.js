@@ -8,6 +8,7 @@
   // Meanings in the page language (the app's files: SiraatOne translation, written with reference to reliable sources);
   // in English, the app's explanation page for each Name (S1_NAMES_EXPLANATIONS_V1, English only for now).
   var LANG = (window.SOI18N && SOI18N.lang) || 'en', LM = null, EXP = null, EXPP = null;
+  function REP(pg, l) { var s = 'Translation mistake - ' + pg + ' (' + l + ')', b = 'Page: ' + location.href + '\nLanguage: ' + l + '\nItem:\nWhat is wrong:\nSuggested correction:\n'; return '<p class="hint tr-rep"><a href="mailto:support@zaibatech.com?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b) + '">Report a translation mistake</a></p>'; }
   function mean(x) { return (LM && LM.m[x.id - 1]) || x.meaning_en || ''; }
   function explain() { if (LANG !== 'en') return Promise.resolve(null); if (!EXPP) EXPP = SO.j('../assets/data/names99-explain-en.json?v=20261111').then(function (d) { EXP = d; return d; }).catch(function () { return null; }); return EXPP; }
   function short(t) { var m = String(t || '').match(/^[\s\S]*?[.!?](?=\s|$)/); t = m ? m[0] : String(t || ''); return t.length > 200 ? t.slice(0, 197).replace(/\s+\S*$/, '') + '…' : t; }
@@ -78,6 +79,7 @@
     if (d.core_hadith_reference) r.push('<p><b>' + esc(d.core_hadith_reference) + '</b> — ' + esc(d.core_hadith_status || '') + '</p>');
     if (d.enumeration_reference) r.push('<p><b>' + esc(d.enumeration_reference) + '</b> — ' + esc(d.enumeration_status || '') + '</p>');
     r.push('<p translate="no">' + esc(LM ? LM.cite : 'SiraatOne translation, written with reference to reliable sources') + '</p>');
+    if (LANG !== 'en') r.push(REP('99 Names', LANG));
     if (d.meaning_note && !LM) r.push('<p>' + esc(d.meaning_note) + '</p>');
     $('refs').innerHTML = r.join('');
     opts(); render(); detail();

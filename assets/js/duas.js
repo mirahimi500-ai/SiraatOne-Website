@@ -10,6 +10,7 @@
   // Quran verses quoted word for word from QuranEnc.com, with the app's own source lines. English stays as before.
   var DL = (window.SOI18N && SOI18N.lang) || 'en', LT = null;
   function pt(ps) { return ps ? ps.map(function (p) { return p[1]; }).join('\n') : ''; }
+  function REP(pg, l) { var s = 'Translation mistake - ' + pg + ' (' + l + ')', b = 'Page: ' + location.href + '\nLanguage: ' + l + '\nItem:\nWhat is wrong:\nSuggested correction:\n'; return '<p class="hint tr-rep"><a href="mailto:support@zaibatech.com?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b) + '">Report a translation mistake</a></p>'; }
   function lf(e, f) { var x = LT && LT.e[e.id]; return x && x[f] && x[f].length ? x[f] : null; }
   function vref(v) { if (!v || !v.length) return ''; var a = v[0].split(':'), b = v[v.length - 1].split(':'); return a[0] === b[0] ? (v.length > 1 ? a[0] + ':' + a[1] + '–' + b[1] : v[0]) : v.join(', '); }
   function qcred(verses) { var s = LT.str; return (LT.q.version ? s.quranEncSource.replace('{version}', LT.q.version) : s.quranEncSourceNoVersion).replace('{title}', LT.q.title).replace('{verses}', verses); }
@@ -170,7 +171,7 @@
   var DLS = ['ar', 'ur', 'fa', 'tr', 'id', 'ms', 'bn', 'fr', 'es', 'de', 'hi', 'ps', 'ru', 'so', 'sw', 'ta']; // LANG7: the 7 extra site languages have the Quranic du'a verses from Quran.com; titles and notes stay English
   Promise.all([SO.j('../assets/data/duas.json'), DLS.indexOf(DL) > -1 ? SO.j('../assets/data/duas-' + DL + '.json?v=20261128b').catch(function () { return null; }) : null, SO.j('../assets/data/duas-topics.json?v=20261127a').catch(function () { return null; })]).then(function (r) {
     var d = r[0]; LT = r[1] && r[1].e ? r[1] : null; TP = r[2];
-    D = d; $('d-note').textContent = LT ? LT.str.notesTranslatedNote : d.note; if (LT) $('d-note').setAttribute('translate', 'no'); landing();
+    D = d; $('d-note').textContent = LT ? LT.str.notesTranslatedNote : d.note; if (LT) $('d-note').setAttribute('translate', 'no'); if (DL !== 'en') $('d-note').insertAdjacentHTML('afterend', REP('Duas', DL)); landing();
     $('d-font').value = O.font; $('d-size').value = String(O.size); $('d-tr').checked = O.tr; $('d-mean').checked = O.mean; $('d-num').checked = O.num; ['virtue', 'when', 'prac', 'src', 'cnt'].forEach(function (k) { $('d-' + k).checked = O[k]; });
     var pq = new URLSearchParams(location.search).get('q'); if (pq) $('d-q').value = pq; // from Home search
     route();
