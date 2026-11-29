@@ -30,6 +30,12 @@
     pop.querySelector('#fx-range').addEventListener('input', function () { var v = +this.value; pop.querySelector('#fx-out').textContent = v + '%'; applyFx(v); set('fx', v === 100 ? null : String(v)); set('rm', v === 0 ? '1' : null); });
     document.addEventListener('click', function () { pop.hidden = true; });
   }
+  /* NAV-FIT1: wide screens show the full link row only when it fits (any language); otherwise the ☰ menu (html.nav-c). */
+  (function () { var d = document.documentElement, w = document.querySelector('.site-header .wrap'), nv = document.getElementById('site-nav'), q = 0; if (!w) return;
+    function fit() { q = 0; d.classList.remove('nav-c'); if (w.scrollWidth > w.clientWidth + 1) d.classList.add('nav-c'); }
+    function sch() { if (!q) { q = 1; requestAnimationFrame(fit); } }
+    fit(); addEventListener('resize', sch); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sch);
+    if (nv && window.MutationObserver) new MutationObserver(sch).observe(nv, { subtree: true, childList: true, characterData: true }); })();
   var m = document.getElementById('menu-btn'), n = document.getElementById('site-nav');
   if (m && n) m.addEventListener('click', function () {
     var o = n.classList.toggle('open');

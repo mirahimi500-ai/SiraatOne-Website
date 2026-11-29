@@ -39,12 +39,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .nav.open{display:flex}
 .nav a{padding:10px 4px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--border)}
 .nav a[aria-current="page"]{color:var(--brand);font-weight:600}
-@media (min-width:860px){
-  .menu-btn{display:none}
-  .bar{flex-wrap:nowrap}
-  .nav{display:flex!important;flex-direction:row;gap:4px;padding:0}
-  .nav a{border:0;padding:8px 10px;border-radius:8px}
-  .nav a:hover{background:var(--bg)}
+@media (min-width:1280px){
+  :where(html:not(.nav-c)) .menu-btn{display:none}
+  :where(html:not(.nav-c)) .bar{flex-wrap:nowrap}
+  :where(html:not(.nav-c)) .nav{display:flex!important;flex-direction:row;gap:4px;padding:0}
+  :where(html:not(.nav-c)) .nav a{border:0;padding:8px 10px;border-radius:8px;white-space:nowrap}
+  :where(html:not(.nav-c)) .nav a:hover{background:var(--bg)}
 }
 
 /* Sections */
@@ -86,12 +86,12 @@ h2{font-size:1.5rem;margin:0 0 16px}
 .small{font-size:.85rem}
 
 /* Desktop: logo, menu and buttons on one line */
-@media (min-width:860px){
-  .site-header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
-  .site-header .bar{display:contents}
-  .site-header .logo{order:1}
-  .site-header .nav{order:2;margin-left:auto}
-  .site-header .bar-actions{order:3}
+@media (min-width:1280px){
+  :where(html:not(.nav-c)) .site-header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+  :where(html:not(.nav-c)) .site-header .bar{display:contents}
+  :where(html:not(.nav-c)) .site-header .logo{order:1}
+  :where(html:not(.nav-c)) .site-header .nav{order:2;margin-left:auto}
+  :where(html:not(.nav-c)) .site-header .bar-actions{order:3}
 }
 .page-hero{padding:36px 0 8px}
 .page-hero h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:0 0 8px}
@@ -170,7 +170,7 @@ h2{font-size:1.5rem;margin:0 0 16px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-weight:500;padding:12px 14px;cursor:pointer}
 .tabs button[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
-@media (min-width:860px){.tabs{top:64px}}
+@media (min-width:1280px){:where(html:not(.nav-c)) .tabs{top:64px}}
 .qx-tools{padding:14px 0 0}.qx-tools:empty{padding:0}
 .qx-tools .search{max-width:520px;border-radius:999px;padding:11px 18px}
 .panel{padding:8px 0}
@@ -216,7 +216,7 @@ body[data-bg="sepia"]{--bg:#F1E6D0;--surface:#F7EEDC;--text:#3B2F22;--border:#E0
 body[data-bg="night"]{--bg:#0D0F0C;--surface:#151912;--text:#E9E3D3;--muted:#A49C8C;--border:#262B22}
 body{background:var(--bg)}
 .status{position:sticky;top:60px;z-index:4;display:flex;justify-content:space-between;gap:10px;padding:4px 16px;font-size:.75rem;color:var(--brand);background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--border)}
-@media (min-width:860px){.status{top:64px}}
+@media (min-width:1280px){:where(html:not(.nav-c)) .status{top:64px}}
 .status [lang="ar"]{font-family:var(--serif);font-size:.95rem}
 .rd-wrap{max-width:900px}
 .sura-head{text-align:center;padding:22px 0 6px}
@@ -934,7 +934,7 @@ body:has(#bar.hid) .status{transform:translateY(calc(-100% - 90px));opacity:0;po
 .tabbar a{font-weight:700}
 body.has-tabbar{padding-bottom:88px}
 .rm .status{transition:none}
-@media (min-width:860px){.status{top:72px}}
+@media (min-width:1280px){:where(html:not(.nav-c)) .status{top:72px}}
 /* PILL2: Mushaf info pill (sura no. · name · Juz · page, Arabic on the right): slim, full width edge to edge */
 .status{width:calc(100% - 16px);max-width:none;margin:6px 8px 0;padding:3px 14px;font-size:.78rem;align-items:center;line-height:1.5}
 .status [lang="ar"]{font-size:.92rem}
@@ -959,16 +959,16 @@ body:has(#bar.hid) .status{transform:none;opacity:1;pointer-events:auto}
 .site-header{top:8px;margin:8px 8px 0;border:1px solid var(--border);border-radius:999px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 6px 24px rgba(0,0,0,.10);
   transition:transform var(--hdr-t) var(--hdr-ease),opacity var(--hdr-t) var(--hdr-ease),border-radius .3s}
 .site-header .wrap{min-height:52px;padding-left:14px;padding-right:10px}
-@media (min-width:860px){.site-header .wrap{min-height:54px}}
+@media (min-width:1280px){:where(html:not(.nav-c)) .site-header .wrap{min-height:54px}}
 body.hdr-hid .site-header{transform:translateY(calc(-100% - 16px));opacity:0;pointer-events:none}
 .site-header:has(.nav.open){border-radius:22px}
 .site-header .logo{font-weight:800;letter-spacing:.2px}
 .site-header .logo img{width:32px;height:32px;border-radius:10px}
-@media (min-width:860px){.site-header .nav a{border-radius:999px;padding:7px 14px;font-weight:600}
-  .site-header .nav a[aria-current="page"]{background:color-mix(in srgb,var(--brand) 14%,transparent);font-weight:700}}
+@media (min-width:1280px){:where(html:not(.nav-c)) .site-header .nav a{border-radius:999px;padding:7px 14px;font-weight:600}
+  :where(html:not(.nav-c)) .site-header .nav a[aria-current="page"]{background:color-mix(in srgb,var(--brand) 14%,transparent);font-weight:700}}
 .site-header .nav a{font-weight:600}
 .status,.tabs{top:78px;transition:top var(--hdr-t) var(--hdr-ease),transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
-@media (min-width:860px){.status,.tabs{top:72px}}
+@media (min-width:1280px){:where(html:not(.nav-c)) .status,:where(html:not(.nav-c)) .tabs{top:72px}}
 body.hdr-hid .status{top:8px}
 .bottombar{transition:transform var(--hdr-t) var(--hdr-ease),opacity var(--hdr-t) var(--hdr-ease)}
 .rm .site-header,.rm .status,.rm .tabs{transition:none}
