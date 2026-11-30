@@ -959,14 +959,14 @@
   function REP(pg, l) { var s = 'Translation mistake - ' + pg + ' (' + l + ')', b = 'Page: ' + location.href + '\nLanguage: ' + l + '\nItem:\nWhat is wrong:\nSuggested correction:\n'; return '<p class="hint tr-rep" translate="no"><a href="mailto:support@zaibatech.com?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b) + '">' + (REPT[l] || 'Report a translation mistake') + '</a></p>'; }
   var REPT = {"ar": "الإبلاغ عن خطأ في الترجمة", "ur": "ترجمے کی غلطی کی اطلاع دیں", "fa": "گزارش خطای ترجمه", "tr": "Çeviri hatası bildir", "id": "Laporkan kesalahan terjemahan", "ms": "Laporkan kesilapan terjemahan", "bn": "অনুবাদের ভুল জানান", "fr": "Signaler une erreur de traduction", "es": "Informar de un error de traducción", "de": "Übersetzungsfehler melden", "hi": "अनुवाद की गलती बताएँ", "ps": "د ژباړې تېروتنه راپور کړئ", "ru": "Сообщить об ошибке перевода", "so": "Ka warbixi khalad tarjumaad", "sw": "Ripoti kosa la tafsiri", "ta": "மொழிபெயர்ப்புப் பிழையைத் தெரிவிக்கவும்"};
   function qsum() { var en = function () { return SO.j('../assets/data/surah-summary.json').catch(function () { return null; }); };
-    return QSL === 'en' ? en() : SO.j('../assets/data/surah-summary-' + QSL + '.json?v=20261111').catch(function () { QSL = 'en'; return en(); }); }
+    return QSL === 'en' ? en() : SO.j('../assets/data/surah-summary-' + QSL + '.json?v=20261129').catch(function () { QSL = 'en'; return en(); }); }
   // S1_SURAH_INFO_READER_V1: the whole window in one of the 10 languages (A− · language · A+), only sourced text; size remembered
   var SIL = null, SIX = null;
   function openInfo(n, lang) {
     var site = (window.SOI18N && SOI18N.lang) || 'en', L0 = ['en', 'ar', 'ur', 'fa', 'tr', 'id', 'ms', 'bn', 'fr', 'es', 'de', 'hi', 'ps', 'ru', 'so', 'sw', 'ta'];
     var L = lang || SIL || (L0.indexOf(site) > -1 ? site : 'en'); SIL = L;
     var sumF = function (l) { return SO.j('../assets/data/surah-summary' + (l === 'en' ? '' : '-' + l) + '.json' + (l === 'en' ? '' : '?v=20261111')).catch(function () { return null; }); };
-    Promise.all([SO.j('../assets/data/surah-info.json'), sumF(L), L === 'en' ? null : sumF('en'), SIX || SO.j('../assets/data/surah-info-i18n.json?v=20261128b')]).then(function (r) {
+    Promise.all([SO.j('../assets/data/surah-info.json'), sumF(L), L === 'en' ? null : sumF('en'), SIX || SO.j('../assets/data/surah-info-i18n.json?v=20261129')]).then(function (r) {
       var d = r[0], X = SIX = r[3], m = d.surahs[n - 1]; if (!m || m.number !== n) throw 0;
       var U = Object.assign({}, X.ui.en, X.ui[L] || {}), T = X.text[L], rtl = /^(ar|ur|fa|ps)$/.test(L);
       var q = r[1] && r[1].s && r[1].s[n - 1], qL = L, fellBack = false;
