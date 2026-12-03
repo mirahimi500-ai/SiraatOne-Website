@@ -1,0 +1,7 @@
+{
+ "app": "SiraatOne Quran",
+ "note": "latest = newest version live in that store (raise only after it is live); minimum = oldest allowed (urgent fixes only).",
+ "android": { "latest": "1.1.0", "minimum": "1.0.0" },
+ "ios": { "latest": "1.1.0", "minimum": "1.0.0" },
+ "windows": { "latest": "1.1.1", "minimum": "1.1.1" }
+}
