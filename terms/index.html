@@ -54,10 +54,10 @@
     <span class="tb-spacer" aria-hidden="true"></span>
   </div>
   <section class="cl-hero">
-    <div class="cl-hd"><small>siraatone.com</small><b>Free to use, from named sources</b><span>Quran, translations, recitations, hadith and duas come only from the sources credited here, unchanged.</span><em>Effective date: 1 November 2026</em></div>
+    <div class="cl-hd"><small>siraatone.com</small><b>Free to use, from named sources</b><span>Quran, translations, recitations, hadith and duas come only from the sources credited here, unchanged.</span><em>Effective date: 13 December 2026</em></div>
     <div class="cl-hn"><small>Privacy</small><b><a href="../privacy/#website">Privacy policy →</a></b><span>No accounts, ads or tracking</span></div>
   </section>
-  <div class="tb-mode cl-viewpill" id="tm-pill"><button type="button" data-p="terms">Using this website</button><button type="button" data-p="credits">Credits &amp; sources</button></div>
+  <div class="tb-mode cl-viewpill" id="tm-pill"><button type="button" data-p="terms">Using this website</button><button type="button" data-p="pro">SiraatOne Pro</button><button type="button" data-p="credits">Credits &amp; sources</button></div>
   <div class="cl-cols">
     <div class="cl-main">
       <a id="terms"></a><section class="ts-card pv-sec doc" id="pv-terms"><h2>Using this website</h2>
@@ -69,6 +69,20 @@
     <li>Your settings, bookmarks and notes stay in your own browser. See the <a href="../privacy/#website">privacy policy</a>.</li>
   </ul>
 
+  </section>
+      <a id="pro"></a><section class="ts-card pv-sec doc" id="pv-pro"><h2>SiraatOne Pro (in the apps)</h2>
+  <ul>
+    <li>SiraatOne Pro is an optional subscription in the SiraatOne Quran app. The Quran, recitations, translations, tafsir, Du&#39;as and Adhkar, prayer times, Azan, Qibla, Tasbih and the 99 Names are always free. Pro adds extras such as wallpapers, themes and frames, widget styles, Home editing, Quran auto-scroll, more notes, My Day history, more Lisān lessons and automatic sync.</li>
+    <li><b>Plans:</b> Monthly and Yearly. The price is shown in Google Play or the App Store before you buy. A Yearly plan is paid for the whole year at the start.</li>
+    <li><b>Payment:</b> charged to your Google Play account or Apple ID when you confirm the purchase.</li>
+    <li><b>Automatic renewal:</b> the subscription renews at the end of each period unless you cancel at least 24 hours before the period ends. The renewal is charged within the 24 hours before the period ends.</li>
+    <li><b>Cancel or manage</b> at any time: Google Play &rarr; Payments &amp; subscriptions &rarr; Subscriptions, or on iPhone and iPad: Settings &rarr; your name &rarr; Subscriptions. Cancelling stops the next renewal; Pro stays until the end of the period you paid for.</li>
+    <li><b>Free trial</b> (when offered): it becomes a paid subscription at the end of the trial unless you cancel before it ends. Any unused part of a free trial ends when you buy a subscription.</li>
+    <li><b>Refunds</b> are handled by Google Play or Apple under their refund policies.</li>
+    <li><b>Restore purchases:</b> on a new phone or tablet, open SiraatOne Pro in the app and tap Restore purchases, signed in to the same Google or Apple account.</li>
+    <li>Pro is a paid service for the app&#39;s extra features. It is not a donation, sadaqah or zakat.</li>
+    <li>Questions: <a href="mailto:support@zaibatech.com?subject=SiraatOne%20Pro">support@zaibatech.com</a>. Personal data: see the <a href="../privacy/#quran">privacy policy</a>.</li>
+  </ul>
   </section>
       <a id="credits"></a><section class="ts-card pv-sec doc" id="pv-credits"><h2>Credits and sources</h2>
   <h3>Quran text</h3>
@@ -134,7 +148,7 @@
 <script src="../assets/js/i18n.js?v=20261201" defer></script>
 <script src="../assets/js/site.js?v=20261128e" defer></script>
 <script>
-(function(){var pill=document.getElementById('tm-pill'),K=['terms','credits'];
+(function(){var pill=document.getElementById('tm-pill'),K=['terms','pro','credits'];
 function show(x){K.forEach(function(k){document.getElementById('pv-'+k).hidden=k!==x});pill.querySelectorAll('[data-p]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.p===x)})}
 function fromHash(){var h=location.hash.slice(1);return K.indexOf(h)>-1?h:'terms'}
 pill.onclick=function(e){var b=e.target.closest('[data-p]');if(!b)return;show(b.dataset.p);history.replaceState(null,'','#'+b.dataset.p)};
