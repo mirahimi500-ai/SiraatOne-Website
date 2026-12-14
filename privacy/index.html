@@ -158,10 +158,10 @@
 </section>
 
       <a id="azan"></a><section class="ts-card pv-sec doc" id="pv-azan"><h2>SiraatOne Azan (Android, TV and tablet)</h2>
-  <p class="summary"><strong>In short:</strong> no account or sign-in; no advertising, analytics or crash-reporting libraries; your location is used only to calculate prayer times; your settings stay on your device.</p>
+  <p class="summary"><strong>In short:</strong> an account is optional and only saves your own screen setup; no advertising, analytics or crash-reporting libraries; your location is used only to calculate prayer times; without an account your settings stay on your device.</p>
 
   <h3>Information we collect</h3>
-  <p>SiraatOne does not collect, sell or share personal information. The app has no user accounts and does not send your personal data to the developer.</p>
+  <p>Without an account, SiraatOne Azan does not collect personal information and does not send your data to the developer. We never sell or share personal information. If you choose to sign in, only the information described in "Optional SiraatOne Account" below is used.</p>
 
   <h3>Location</h3>
   <p>To calculate prayer times, the app needs your location. You can either:</p>
@@ -169,7 +169,7 @@
     <li>allow the app to use your device location (optional; you can deny this permission), or</li>
     <li>type a city or ZIP/postal code.</li>
   </ul>
-  <p>The coordinates are saved only on your device. To find the place and its time zone, the app sends the city/ZIP text or the coordinates to these services, whose own privacy policies apply:</p>
+  <p>The coordinates are saved on your device (and in your account only if you choose to save your setup, see below). To find the place and its time zone, the app sends the city/ZIP text or the coordinates to these services, whose own privacy policies apply:</p>
   <ul>
     <li>Open-Meteo (geocoding-api.open-meteo.com and api.open-meteo.com): place search and time zone.</li>
     <li>TimeAPI (timeapi.io): backup for the time zone when Open-Meteo is not available; only approximate coordinates are sent.</li>
@@ -177,11 +177,23 @@
     <li>Zippopotam.us (api.zippopotam.us): US ZIP code lookup.</li>
   </ul>
 
+  <h3>Optional SiraatOne Account</h3>
+  <p>Signing in is optional: continue with Google or with email, or Sign in with Apple on iPad. The app works fully without an account. It is the same SiraatOne Account as in SiraatOne Quran.</p>
+  <ul>
+    <li><strong>What is stored when you sign in:</strong> your name, email address and account ID, and your profile photo link from Google.</li>
+    <li><strong>What is saved when you choose "Save this screen's setup":</strong> this screen's settings (location, prayer settings, Iqamah, Jumu'ah, Home and Masjid profiles including any contact details you typed, layout and reminders), so you can restore them on another TV or tablet. Your own pictures and audio files are not uploaded. Saving and restoring happen only when you choose.</li>
+    <li><strong>Where it is stored:</strong> Google Firebase (Firebase Authentication and Cloud Firestore, United States region). Each user can access only their own data.</li>
+    <li><strong>Security:</strong> data is encrypted in transit (HTTPS); the sign-in token is kept in your device's secure storage, and your password goes only to Firebase.</li>
+    <li><strong>Purpose:</strong> only to save and restore your own setup. It is never sold or shared for advertising.</li>
+    <li><strong>How long it is kept:</strong> until you delete your account.</li>
+    <li><strong>Deleting your account:</strong> in the app, <strong>Settings → SiraatOne Account → Delete Account</strong> deletes your account and all data saved to it (including SiraatOne Quran data) at once. See <a href="../delete-account/#azan">Delete your SiraatOne account</a>.</li>
+  </ul>
+
   <h3>SiraatOne Pro purchases</h3>
   <p>SiraatOne Pro for Azan is an optional subscription. Payment is handled entirely by Google Play or the Apple App Store; we never see or store your card or payment details. Google or Apple tells the app only whether your Pro subscription is active, and the app keeps that on your device. Pro status is not included in backups and is not sent to us. See the <a href="../terms/#pro">SiraatOne Pro terms</a>.</p>
 
   <h3>Information stored on your device</h3>
-  <p>Prayer settings, location, Azan and alarm choices, Iqama and Jumu'ah times, display settings, profile name and logo, and any wallpaper or audio you choose. This information stays on your device and is removed when you clear the app's storage or uninstall the app.</p>
+  <p>Prayer settings, location, Azan and alarm choices, Iqama and Jumu'ah times, display settings, Home and Masjid profiles and logo, and any wallpaper or audio you choose. Without an account, this information stays on your device and is removed when you clear the app's storage or uninstall the app.</p>
 
   <h3>Notifications, alarms and background audio</h3>
   <p>The app uses notifications, exact alarms and a background audio service only to play the Azan and reminders at prayer times. Nothing is sent to us.</p>
@@ -193,10 +205,10 @@
   <p>Internet, location (optional), notifications, exact alarms, start at boot (to restore alarms after a restart), wake lock and background audio playback. The app does not access contacts, camera or microphone.</p>
 
   <h3>Children</h3>
-  <p>The app is suitable for all ages. It does not knowingly collect personal information from anyone, including children.</p>
+  <p>The app is suitable for all ages and works fully without an account. We do not knowingly create accounts for children under 13 (or the minimum age in their country). If you believe a child has created an account, email <a href="mailto:privacy@zaibatech.com">privacy@zaibatech.com</a> and we will delete it.</p>
 
   <h3>Deleting your data</h3>
-  <p>No personal data is stored on our servers. To remove everything, clear the app's storage in Android Settings or uninstall the app.</p>
+  <p>Without an account, nothing is stored on our servers: clear the app's storage in Android Settings or uninstall the app. If you signed in, delete your account in the app (<strong>Settings → SiraatOne Account → Delete Account</strong>) or follow the steps on the <a href="../delete-account/#azan">Delete account</a> page.</p>
 
 </section>
       <a id="windows"></a><section class="ts-card pv-sec doc" id="pv-windows"><h2>SiraatOne Azan for Windows</h2>
