@@ -1,4 +1,4 @@
-// SPF2 Support page forms: technical support, general message, tester application. Each sends through Web3Forms (web3forms.com)
+// SPF2 Support page forms: technical support and general message. Each sends through Web3Forms (web3forms.com)
 // to the SiraatOne support mailbox with its own subject and layout. Nothing is stored on this site.
 (function () {
   var KEY = '3842ace9-398b-421c-bfcf-9f52f6c8b26d'; // Web3Forms access key (public by design: it only allows sending to our own mailbox)
@@ -7,8 +7,6 @@
       done: function (v, ref) { return ['Request received', 'Thank you, ' + v.first + '. We will reply to ' + v.email + ' as soon as we can.', 'Your reference: ' + ref]; } },
     message: { btn: 'Send message', send: function (v) { return { subject: '[Message] ' + v.topic + ': ' + v.subject, name: v.name }; },
       done: function (v) { return ['Message sent', 'Thank you, ' + v.name.split(' ')[0] + '. We read every message and will reply to ' + v.email + ' if needed.']; } },
-    tester: { btn: 'Apply to join', send: function (v) { return { subject: '[Tester application] ' + v.name + ' (' + v.apps + ')', name: v.name }; },
-      done: function (v) { return ['Application received', 'Thank you, ' + v.name.split(' ')[0] + '. We will add ' + v.email + ' to the testers list and email you when it is ready.']; } }
   };
   var cur = null;
   function open(kind) { var d = document.getElementById('spd-' + kind); if (!d) return; cur = d;
@@ -30,7 +28,7 @@
       if (f.botcheck.checked) return;
       var fd = new FormData(f), v = {}; fd.forEach(function (val, k) { val = String(val).trim(); v[k] = v[k] ? v[k] + ', ' + val : val; });
       var ref = 'SO-' + Date.now().toString(36).slice(-6).toUpperCase(), m = K[kind].send(v, ref);
-      var data = { access_key: KEY, subject: m.subject, from_name: 'SiraatOne website', replyto: v.email, form: { support: 'Technical support', message: 'General message', tester: 'Tester application' }[kind] };
+      var data = { access_key: KEY, subject: m.subject, from_name: 'SiraatOne website', replyto: v.email, form: { support: 'Technical support', message: 'General message' }[kind] };
       if (kind === 'support') data.reference = ref;
       Object.keys(v).forEach(function (k) { if (k !== 'agree' && k !== 'botcheck' && k !== 'first' && k !== 'last') data[k] = v[k] || '-'; });
       data.name = m.name; data.subject = m.subject; data.botcheck = '';
