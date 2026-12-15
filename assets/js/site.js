@@ -1,4 +1,4 @@
-// SiraatOne — theme toggle + mobile menu. No tracking, no third-party code.
+// SiraatOne — theme toggle + mobile menu. No tracking. The optional account (account.js) loads Google Firebase only when someone signs in.
 (function () {
   var root = document.documentElement;
   // Theme (System / Light / Dark / OLED, as in the app) + Reduce motion. Saved in this browser only.
@@ -114,4 +114,12 @@ if (/[?&]set=1/.test(location.search)) window.addEventListener('load', function 
   });
   tb.addEventListener('mouseleave', function () { tb.classList.remove('mag'); ics.forEach(function (s) { s.style.transform = ''; }); });
   tb.addEventListener('mousedown', function (e) { var s = e.target.closest('a') && e.target.closest('a').querySelector('svg'); if (s) { var f = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fxk')) || 1; s.style.transform = 'scale(' + (1 - .12 * f).toFixed(3) + ')'; } });
+})();
+// S1_WEB_ACCOUNT_V1: optional SiraatOne Account on every page (assets/js/account.js); Firebase loads only when someone signs in
+(function () {
+  if (window.SOACC || document.querySelector('script[data-acc]')) return;
+  var me = document.querySelector('script[src*="assets/js/site.js"]');
+  var sc = document.createElement('script'); sc.async = true; sc.setAttribute('data-acc', '');
+  sc.src = me ? me.src.replace(/js\/site\.js.*$/, 'js/account.js?v=20261215a') : '/assets/js/account.js?v=20261215a';
+  document.head.appendChild(sc);
 })();
