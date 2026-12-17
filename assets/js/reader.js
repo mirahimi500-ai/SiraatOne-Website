@@ -5,6 +5,11 @@
   if (!(n >= 1) && P >= 1 && P <= 604) n = 1; // set from the page index below
   var $ = function (id) { return document.getElementById(id); }, esc = SO.esc, root = document.documentElement;
   if (!(n >= 1 && n <= 114)) { location.replace('../read/'); return; }
+  // S1_SEO_CANONICAL_V1 (2026-12-17): each sura tells Google its own address (Search Console listed /sura/?n= pages as
+  // "Duplicate without user-selected canonical"); extra parameters (ayah, page) point to the same sura address.
+  if (parseInt(qs.get('n'), 10) === n) { var canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
+    canon.href = 'https://www.siraatone.com/sura/?n=' + n; }
   var DEF = { frame: 'classic', mode: 'clean', script: 'uthmani', ar: 1.9, tr: 1, header: true, meaning: true, deco: true, bg: 'app', nav: 'surah', hide: true, awake: false, auto: false, speed: 3, paging: 'scroll', tajweed: true, legend: true, reciter: 'Alafasy', repeat: 'off', autoNext: true, follow: true, tapWord: true, rate: 1, vol: 1, lh: 2.3, pad: 48, tlay: 'ayah', nums: true, numsRight: false, showAr: true, showTr: true, showWbw: true, trid: 20, tfInline: false, asNext: true, asResume: true, asEta: true, wgap: 8, align: 'right', bold: false };
   var S = Object.assign({}, DEF, SO.get('so.rs', {}));
   // one-time move to the new defaults (Nov 2026) for browsers that saved older settings
@@ -253,7 +258,10 @@
     .catch(function (e) { if (e !== 'redirect') $('s-en').textContent = 'This sura could not be loaded. Please refresh.'; });
 
   function head() { var c = ch[n - 1];
-    document.title = c.name_simple + ' — SiraatOne';
+    document.title = 'Surah ' + c.name_simple + ' (' + c.meaning + ') — Read Quran Online | SiraatOne'; // S1_SEO_CANONICAL_V1: its own title
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', 'Read Surah ' + c.name_simple + ' (' + c.meaning + ') online: ' + c.verses + ' ayahs, ' +
+      (c.place === 'makkah' ? 'Makki' : 'Madani') + '. Uthmani Arabic text with translation, free and without ads.');
     $('s-ar').innerHTML = SO.sname(n, 'سورة ' + c.name_arabic);
     $('s-en').textContent = c.name_simple;
     var m = c.meaning + ' · ' + c.verses + ' ayahs · ' + (c.place === 'makkah' ? 'Makki' : 'Madani');
