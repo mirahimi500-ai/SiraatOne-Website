@@ -2130,3 +2130,34 @@ html.mb-drag .mbook{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .acc-edit:hover{background:rgba(127,127,127,.1)}
 .acc-edit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .acc-kv b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* S1_SEO_SURAH_PAGES_V1 (2026-12-17): static surah pages (/surah/…/), the surah list, Ayatul Kursi and Al-Baqarah 2:285–286 */
+.srp{display:block;max-width:860px;padding-top:8px;padding-bottom:48px}
+.srp-crumbs{font-size:.85rem;color:var(--muted);margin:10px 0 14px}
+.srp-crumbs a{color:var(--muted)}
+.srp-head{text-align:center;padding:20px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);margin:0 0 18px}
+.srp-head h1{margin:2px 0 6px;font-size:1.6rem;line-height:1.25}
+.srp-name-ar{font-family:var(--serif);font-size:2rem;line-height:1.6;margin:0}
+.srp-meta{color:var(--muted);margin:0 0 10px}
+.srp-actions{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.srp-also{margin:0 0 18px;text-align:center}
+.srp-virtue{border-inline-start:4px solid var(--brand);background:var(--surface);border-radius:12px;padding:12px 16px;margin:0 0 18px}
+.srp-virtue h2{font-size:1rem;margin:0 0 4px}
+.srp-virtue p{margin:6px 0;line-height:1.55}
+.srp-virtue cite{color:var(--muted);font-style:normal;font-size:.88rem;white-space:nowrap}
+.srp-bism{font-family:var(--quran);font-size:1.8rem;line-height:2.2;text-align:center;margin:6px 0 10px}
+.srp-list{list-style:none;margin:0;padding:0}
+.srp-list li{padding:14px 2px;border-bottom:1px solid var(--border);scroll-margin-top:80px}
+.srp-ar{font-family:var(--quran);font-size:1.8rem;line-height:2.3;text-align:right;margin:0 0 6px;overflow-wrap:break-word}
+.srp-num{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;height:1.9em;padding:0 .2em;border:1px solid var(--border);border-radius:999px;font-family:var(--serif);font-size:.5em;vertical-align:middle}
+.srp-en{margin:0 0 4px;line-height:1.6}
+.srp-ref{font-size:.8rem;color:var(--muted);text-decoration:none}
+.srp-credit{color:var(--muted);font-size:.85rem;margin:18px 0}
+.srp-pn{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.srp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.srp-grid a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);text-decoration:none;min-height:56px}
+.srp-grid a:hover{border-color:var(--brand)}
+.srp-grid .no{min-width:2.2em;text-align:center;color:var(--muted);font-weight:600}
+.srp-grid b{display:block}
+.srp-grid small{color:var(--muted)}
+.srp-g-ar{margin-inline-start:auto;font-family:var(--serif);font-size:1.3rem}
+@media (max-width:560px){.srp-ar{font-size:1.55rem}.srp-bism{font-size:1.5rem}.srp-head h1{font-size:1.35rem}}

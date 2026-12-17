@@ -257,10 +257,16 @@
     })
     .catch(function (e) { if (e !== 'redirect') $('s-en').textContent = 'This sura could not be loaded. Please refresh.'; });
 
+  function surahSlug(c) { // keep in step with slug() in scripts/build-surah-pages.py
+    return (c.id || n) === 36 ? 'yasin' : c.name_simple.toLowerCase().replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
   function head() { var c = ch[n - 1];
-    document.title = 'Surah ' + c.name_simple + ' (' + c.meaning + ') — Read Quran Online | SiraatOne'; // S1_SEO_CANONICAL_V1: its own title
+    // S1_SEO_SURAH_PAGES_V1: the reader points Google to the surah's own page (/surah/<name>/, scripts/build-surah-pages.py)
+    var mean = c.meaning && c.meaning.replace(/[^a-z]/gi, '').toLowerCase() !== c.name_simple.replace(/[^a-z]/gi, '').toLowerCase() ? ' (' + c.meaning + ')' : '';
+    document.title = 'Surah ' + (n === 36 ? 'Yasin (Ya-Sin)' : c.name_simple + mean) + ' — Read Quran Online | SiraatOne';
+    if (canon) canon.href = 'https://www.siraatone.com/surah/' + surahSlug(c) + '/';
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', 'Read Surah ' + c.name_simple + ' (' + c.meaning + ') online: ' + c.verses + ' ayahs, ' +
+    if (md) md.setAttribute('content', 'Read Surah ' + c.name_simple + mean + ' online: ' + c.verses + ' ayahs, ' +
       (c.place === 'makkah' ? 'Makki' : 'Madani') + '. Uthmani Arabic text with translation, free and without ads.');
     $('s-ar').innerHTML = SO.sname(n, 'سورة ' + c.name_arabic);
     $('s-en').textContent = c.name_simple;
