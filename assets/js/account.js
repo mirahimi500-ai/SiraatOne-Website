@@ -29,6 +29,10 @@
   function canSync(u) { return !!(u && (u.emailVerified || google(u))); }
   function orig(u) { var p = u && u.providerData && u.providerData.filter(function (x) { return x.providerId === 'google.com' || x.providerId === 'apple.com'; })[0];
     return ((p && p.displayName) || (u && u.displayName) || '').trim(); } // the Google/Apple name, or the name given at email sign-up
+  function photo(u) { var p = u && u.providerData && u.providerData.filter(function (x) { return x.providerId === 'google.com' || x.providerId === 'apple.com'; })[0], f = p && p.photoURL;
+    return f && /^https:\/\//.test(f) && f.indexOf('siraatone.com') < 0 ? f : ''; } // S1_ACCOUNT_GOOGLE_PHOTO_V1: the Google photo, never a picture an app saved
+  function av(i, f, cls) { return '<span class="acc-av' + (cls ? ' ' + cls : '') + '" translate="no">' + esc(i) +
+    (f ? '<img src="' + esc(f) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>'; }
   function shown(u) { var m = J('soacc.names', {}), n = u && isObj(m) && m[u.uid]; return typeof n === 'string' && n.trim() ? n.trim() : orig(u); }
   function initial(u) { var n = (u && (shown(u) || u.email)) || ''; return n ? n.trim().charAt(0).toUpperCase() : ''; }
 
@@ -46,8 +50,8 @@
   }
   function onUser(u, why) {
     st.user = u || null;
-    if (u) { s('soacc.uid', u.uid); s('soacc.i', initial(u)); if (canSync(u)) sync(why); }
-    else { s('soacc.uid', null); s('soacc.i', null); }
+    if (u) { s('soacc.uid', u.uid); s('soacc.i', initial(u)); s('soacc.p', photo(u) || null); if (canSync(u)) sync(why); }
+    else { s('soacc.uid', null); s('soacc.i', null); s('soacc.p', null); }
     button(); render();
   }
 
@@ -172,7 +176,7 @@
     }
     var i = st.user ? initial(st.user) : (st.ready ? '' : (g('soacc.uid') && g('soacc.i')) || '');
     btn.classList.toggle('on', !!i);
-    btn.innerHTML = i ? '<span class="acc-av" translate="no">' + esc(i) + '</span>'
+    btn.innerHTML = i ? av(i, st.user ? photo(st.user) : (g('soacc.p') || ''))
       : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.1-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg>';
     var lab = i ? 'Account & Sync' : 'Sign in & Sync'; btn.setAttribute('aria-label', lab); btn.title = lab;
   }
@@ -236,7 +240,7 @@
       '<div class="acc-row"><button type="button" class="acc-btn1" data-a="acct">Cancel</button><button type="submit" class="acc-btn1 acc-danger">Delete</button></div>', 'delete');
     else if (v === 'gone') h = head('Delete account') + box('<p>' + esc(T('Your account has been deleted. Data on this device stays.')) + '</p><button type="button" class="acc-btn1" data-a="close">OK</button>');
     else if (u) {
-      var kb = Math.ceil((st.size || 0) / 1024), last = +g('soacc.last') || 0, inner = '<div class="acc-me"><span class="acc-av lg" translate="no">' + esc(initial(u)) + '</span><div><b translate="no">' +
+      var kb = Math.ceil((st.size || 0) / 1024), last = +g('soacc.last') || 0, inner = '<div class="acc-me">' + av(initial(u), photo(u), 'lg') + '<div><b translate="no">' +
         esc(shown(u) || u.email || '') + '</b>' + (shown(u) && u.email ? '<small translate="no">' + esc(u.email) + '</small>' : '') +
         '<small>' + esc(T('Signed in with {provider}').replace('{provider}', google(u) ? 'Google' : T('Email'))) + '</small></div>' +
         '<button type="button" class="acc-edit" data-a="name" aria-label="Edit name" title="Edit name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span>Edit</span></button></div>';
@@ -311,7 +315,7 @@
           .then(function (r) { if (!r.ok && r.status !== 404) throw new Error('delete ' + r.status); }); }));
       }).then(function () { return A.deleteUser(u); }).then(function () {
         var nm = J('soacc.names', {}); if (isObj(nm) && nm[u.uid]) { delete nm[u.uid]; s('soacc.names', Object.keys(nm).length ? JSON.stringify(nm) : null); }
-        ['soacc.uid', 'soacc.i', 'soacc.snap', 'soacc.last', 'soacc.appseen'].forEach(function (k) { s(k, null); }); st.sig = undefined; st.user = null; st.msg = ''; st.view = 'gone'; button(); render();
+        ['soacc.uid', 'soacc.i', 'soacc.p', 'soacc.snap', 'soacc.last', 'soacc.appseen'].forEach(function (k) { s(k, null); }); st.sig = undefined; st.user = null; st.msg = ''; st.view = 'gone'; button(); render();
       }, function (e) { say(errMsg(e)); });
     }
   }

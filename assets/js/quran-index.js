@@ -5,17 +5,20 @@
   var params = new URLSearchParams(location.search), ch, idx;
   var SL = Object.assign({ view: 'list', fs: 'current', meaning: true, nums: true, ayahs: true, place: true, ar: true, only: 'all', sort: 'mushaf' }, SO.get('so.sl', {})); // sura list view (as in the app)
   function link(s, a) { return '../sura/?n=' + s + (a > 1 ? '#' + a : ''); }
+  // S1_SEO_SURAH_LINKS_V1: a surah's link address is its own page (/surah/<slug>/, the page Google lists);
+  // a normal click still opens the reader (data-go). Slug as in scripts/build-surah-pages.py.
+  function spage(s) { return s === 36 ? '../surah/yasin/' : '../surah/' + ch[s - 1].name_simple.toLowerCase().replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '/'; }
   function name(s) { return ch[s - 1].name_simple; }
-  function row(href, num, title, sub, right) {
-    return '<li><a class="row" href="' + href + '">' + (num === '' ? '' : '<span class="num"><span>' + num + '</span></span>') + '<span class="en"><b>' + title + '</b><span>' + sub + '</span></span>' + (right || '') + '</a></li>';
+  function row(href, num, title, sub, right, go) {
+    return '<li><a class="row" href="' + href + '"' + (go ? ' data-go="' + go + '"' : '') + '>' + (num === '' ? '' : '<span class="num"><span>' + num + '</span></span>') + '<span class="en"><b>' + title + '</b><span>' + sub + '</span></span>' + (right || '') + '</a></li>';
   }
   function surahs(f) {
     var v = (f || '').trim(), n = nkey(v);
     var items = ch.filter(function (c) { return SL.only === 'all' || c.place === SL.only; }).filter(function (c) { return !v || String(c.id) === v || (n && nkey(c.name_simple).indexOf(n) > -1) || (v.length > 3 && QS.nameScore(c.name_simple, v) > 0) || (n && nkey(c.meaning).indexOf(n) > -1) || plain(c.name_arabic).indexOf(plain(v)) > -1; });
     if (SL.sort !== 'mushaf') items = items.slice().sort(function (a, b) { return SL.sort === 'short' ? a.verses - b.verses || a.id - b.id : b.verses - a.verses || a.id - b.id; });
     return items.length ? '<ol class="list two sv-' + SL.view + ' fs-' + SL.fs + '">' + items.map(function (c) {
-      return row(link(c.id, 1), SL.nums ? c.id : '', esc(c.dname || c.name_simple), [SL.meaning ? esc(c.dmean || c.meaning) : '', SL.ayahs ? c.verses + ' ayahs' : '', SL.place ? (c.place === 'makkah' ? 'Makki' : 'Madani') : ''].filter(Boolean).join(' · '),
-        SL.ar ? '<span class="ar" lang="ar" dir="rtl">' + SO.sname(c.id, c.name_arabic) + '</span>' : '');
+      return row(spage(c.id), SL.nums ? c.id : '', esc(c.dname || c.name_simple), [SL.meaning ? esc(c.dmean || c.meaning) : '', SL.ayahs ? c.verses + ' ayahs' : '', SL.place ? (c.place === 'makkah' ? 'Makki' : 'Madani') : ''].filter(Boolean).join(' · '),
+        SL.ar ? '<span class="ar" lang="ar" dir="rtl">' + SO.sname(c.id, c.name_arabic) + '</span>' : '', link(c.id, 1));
     }).join('') + '</ol>' : empty('No sura found.');
   }
   function starts(list, label) {
@@ -68,7 +71,7 @@
       var hits = [], sur = {};
       all.forEach(function (d) { var src = isAr ? d.p : d.l; for (var i = 0; i < src.length; i++) if (QS.test(src[i], T)) { hits.push([d.n, i + 1, isAr ? d.ar[i] : d.en[i]]); sur[d.n] = 1; } });
       QR = { hits: hits, T: T, ar: isAr, shown: 0 };
-      var h = names.length ? '<h3 class="sub-h">Suras</h3><ol class="list two">' + names.map(function (c) { return row(link(c.id, 1), c.id, esc(c.name_simple), esc(c.meaning)); }).join('') + '</ol>' : '';
+      var h = names.length ? '<h3 class="sub-h">Suras</h3><ol class="list two">' + names.map(function (c) { return row(spage(c.id), c.id, esc(c.name_simple), esc(c.meaning), '', link(c.id, 1)); }).join('') + '</ol>' : '';
       h += '<h3 class="sub-h">Ayahs <small>' + hits.length.toLocaleString() + ' found' + (hits.length ? ' in ' + Object.keys(sur).length + ' suras' : '') + '</small></h3>';
       return h + (hits.length ? '<ol class="list qr-list" id="qr-list">' + qrRows(QR_STEP) + '</ol>' + qrMore() : empty('No ayah found. Try another word or a sura name.'));
     }, function () { return empty('Search could not load. Check your connection and try again.'); });
@@ -112,7 +115,7 @@
     ch = r[0].chapters; idx = r[1];
     // S1_SURAH_FA_NAMES_V1: Persian Surah names and meanings (QuranEnc); sourced meanings in ur/tr/id/ms/bn/fr/es
     if (r[2]) ch.forEach(function (c, i) { if (SLANG === 'fa') { c.dname = r[2].faNames[i]; c.dmean = r[2].faMeanings[i]; } else if (r[2].meanings[SLANG]) c.dmean = r[2].meanings[SLANG][i]; });
-    document.getElementById('quick').innerHTML = QUICK.map(function (s) { return '<a class="chip" href="' + link(s, 1) + '">' + esc(name(s)) + '</a>'; }).join('');
+    document.getElementById('quick').innerHTML = QUICK.map(function (s) { return '<a class="chip" href="' + spage(s) + '" data-go="' + link(s, 1) + '">' + esc(name(s)) + '</a>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-tab'), true); }); });
     var start = params.get('tab') || location.hash.slice(1);
     show(document.querySelector('[data-tab="' + start + '"]') ? start : 'surah', false);
@@ -128,5 +131,10 @@
       document.getElementById('qx-lr').textContent = c.name_simple + ' · Ayah ' + l.a;
       document.getElementById('qx-lr2').innerHTML = 'Surah ' + l.s + ' · <a href="../sura/?n=' + l.s + '#' + l.a + '">Continue reading →</a>'; });
   })();
+  document.addEventListener('click', function (e) { // S1_SEO_SURAH_LINKS_V1: open the reader on a normal click
+    var a = e.target.closest && e.target.closest('a[data-go]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); location.href = a.getAttribute('data-go');
+  });
   document.getElementById('qx-back').onclick = function (e) { if (history.length > 1 && document.referrer.indexOf(location.host) > -1) { e.preventDefault(); history.back(); } };
 })();
