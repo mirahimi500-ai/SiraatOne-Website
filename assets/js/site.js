@@ -115,6 +115,16 @@ if (/[?&]set=1/.test(location.search)) window.addEventListener('load', function 
   tb.addEventListener('mouseleave', function () { tb.classList.remove('mag'); ics.forEach(function (s) { s.style.transform = ''; }); });
   tb.addEventListener('mousedown', function (e) { var s = e.target.closest('a') && e.target.closest('a').querySelector('svg'); if (s) { var f = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fxk')) || 1; s.style.transform = 'scale(' + (1 - .12 * f).toFixed(3) + ')'; } });
 })();
+// S1_SEO_CANONICAL_V2 (2026-12-17): every page tells Google its own address without tracking words (utm_…, from=…),
+// so links from other sites never show as duplicates in Search Console. A page with its own canonical keeps it.
+(function () {
+  if (document.querySelector('link[rel="canonical"]')) return;
+  var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+  q.forEach(function (v, k) { if (!/^(utm_|fbclid$|gclid$|msclkid$|from$|ref$)/i.test(k)) keep.append(k, v); });
+  var s = keep.toString(), l = document.createElement('link'); l.rel = 'canonical';
+  l.href = 'https://www.siraatone.com' + location.pathname.replace(/index\.html$/, '') + (s ? '?' + s : '');
+  document.head.appendChild(l);
+})();
 // S1_WEB_ACCOUNT_V1: optional SiraatOne Account on every page (assets/js/account.js); Firebase loads only when someone signs in
 (function () {
   if (window.SOACC || document.querySelector('script[data-acc]')) return;
