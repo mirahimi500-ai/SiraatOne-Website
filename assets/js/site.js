@@ -120,6 +120,6 @@ if (/[?&]set=1/.test(location.search)) window.addEventListener('load', function 
   if (window.SOACC || document.querySelector('script[data-acc]')) return;
   var me = document.querySelector('script[src*="assets/js/site.js"]');
   var sc = document.createElement('script'); sc.async = true; sc.setAttribute('data-acc', '');
-  sc.src = me ? me.src.replace(/js\/site\.js.*$/, 'js/account.js?v=20261215a') : '/assets/js/account.js?v=20261215a';
+  sc.src = me ? me.src.replace(/js\/site\.js.*$/, 'js/account.js?v=20261215d') : '/assets/js/account.js?v=20261215d';
   document.head.appendChild(sc);
 })();

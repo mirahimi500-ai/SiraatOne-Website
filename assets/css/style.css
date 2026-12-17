@@ -2112,9 +2112,21 @@ html.mb-drag .mbook{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .acc-kv{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
 .acc-kv span{color:var(--muted)}
 .acc-wait{padding:20px 0}
-.acc-card{position:fixed;z-index:60;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 32px));padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--text);box-shadow:0 16px 44px rgba(0,0,0,.28);animation:acc-in .35s cubic-bezier(.34,1.56,.64,1)}
-[dir=rtl] .acc-card{right:auto;left:16px}
-.acc-card b{display:block;font-size:1.05rem;margin-bottom:6px}
-.acc-card p{margin:0 0 12px;color:var(--muted);font-size:.9rem;line-height:1.45}
 @keyframes acc-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
-:root.rm .acc-card{animation:none}
+/* S1_WEB_WELCOME_NAME_V1 (2026-12-15): first-visit welcome with the benefits, Google logo on its button, Edit name */
+.acc-dlg[open]{animation:acc-in .32s cubic-bezier(.34,1.56,.64,1)}
+:root.rm .acc-dlg[open]{animation:none}
+.acc-hd.acc-hero{padding:26px 48px 4px;text-align:center}
+.acc-logo{display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.acc-hero h2{font-size:1.35rem}
+.acc-ben{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-direction:column;gap:12px}
+.acc-ben li{display:flex;align-items:center;gap:12px;font-size:.93rem;line-height:1.4}
+.acc-ben svg{flex:none;width:36px;height:36px;padding:8px;border-radius:11px;background:rgba(127,127,127,.12);background:color-mix(in srgb,var(--brand) 14%,transparent);fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acc-g{display:flex;align-items:center;justify-content:center;gap:10px}
+.acc-g svg{flex:none;width:18px;height:18px}
+.acc-mut{color:var(--muted)}
+.acc-me>div{flex:1}
+.acc-edit{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;transition:background-color .2s}
+.acc-edit:hover{background:rgba(127,127,127,.1)}
+.acc-edit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acc-kv b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
